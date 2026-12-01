@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>営業メールガード｜お問い合わせフォームに届く営業メールを見分けて振り分ける Contact Form 7 用プラグイン</title>
+<meta name="description" content="Contact Form 7 のお問い合わせフォームに届く営業メール（フォーム営業）を見分けて、件名に印を付けて届ける WordPress プラグイン。判定はサイトの中だけで行い、文面を外部に送らず、何も削除しません。無料版は件数の上限なし。Pro は営業メールをサイト内の保留箱で預かり、14日間無料で試せます（カード登録不要）。">
+<link rel="canonical" href="https://tystudio-jp.github.io/eigyo-guard/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="営業メールガード">
+<meta property="og:title" content="営業メールガード（Contact Form 7 用）">
+<meta property="og:description" content="お問い合わせフォームに届く営業メールを見分けて振り分ける。判定はサイトの中だけ、何も削除しません。">
+<meta property="og:image" content="https://tystudio-jp.github.io/eigyo-guard/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="営業メールガード。「お問い合わせフォームの営業メールに、本物のお問い合わせを埋もれさせない。」の文字と、「状況」画面">
+<meta property="og:url" content="https://tystudio-jp.github.io/eigyo-guard/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{
+	--ink:#1d2327; --sub:#50575e; --line:#dcdcde; --bg:#ffffff; --soft:#f6f7f7;
+	--accent:#1b3a5c; --accent-ink:#ffffff; --accent-soft:#eaf0f6;
+	--mark:#f08a24; --mark-ink:#8a4500; --mark-soft:#fff3e6;
+	--warm:#fff4e5; --warm-ink:#8a4b00; --link:#1a56db;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-size:17px;line-height:1.85;letter-spacing:.01em}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.narrow{max-width:780px}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+.brand img{width:32px;height:32px;border-radius:7px;background:var(--accent)}
+.brand small{font-weight:400;color:var(--sub);font-size:13px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:14px 22px;line-height:1.4;text-align:center}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{filter:brightness(1.2)}
+.btn-sub{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn-small{padding:8px 14px;font-size:14px}
+.note{font-size:14px;color:var(--sub)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+section.soft{background:var(--soft)}
+h1{font-size:clamp(23px,6.1vw,36px);line-height:1.45;margin:0 0 18px;letter-spacing:.02em}
+h2{font-size:clamp(22px,3.4vw,30px);line-height:1.5;margin:0 0 20px}
+h3{font-size:20px;line-height:1.5;margin:0 0 10px}
+h1,h2,h3{word-break:auto-phrase}
+p{margin:0 0 16px}
+.hero{padding:48px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:6fr 5fr}}
+.hero figure .shot{max-height:640px;overflow:hidden}
+.hero .lead{font-size:18px}
+.kicker{display:inline-block;font-size:14px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 8px}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--accent-soft);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.shot img{width:100%;font-size:14px;color:var(--sub)}
+.cap{font-size:14px;color:var(--sub);margin-top:8px}
+.mark{display:inline-block;background:var(--mark-soft);color:var(--mark-ink);border:1px solid #f5c9a0;border-radius:4px;padding:0 4px;font-weight:700;line-height:1.5}
+.pains{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.pains{grid-template-columns:repeat(3,1fr)}}
+.pains li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:16px}
+.howsteps{counter-reset:h;list-style:none;padding:0;margin:0}
+.howsteps > li{counter-increment:h;display:grid;grid-template-columns:1fr;gap:20px;align-items:start;padding:28px 0;border-top:1px dashed var(--line)}
+.howsteps > li:first-child{border-top:0;padding-top:4px}
+@media(min-width:860px){.howsteps > li{grid-template-columns:5fr 6fr;gap:36px}}
+.howsteps h3::before{content:counter(h);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:16px;margin-right:10px;vertical-align:2px}
+.grid3{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.grid3{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{font-size:16px}
+.card p:last-child{margin-bottom:0}
+.card.safe{border-top:4px solid var(--accent)}
+.facts{display:grid;grid-template-columns:1fr;gap:16px;margin:8px 0 20px}
+@media(min-width:760px){.facts{grid-template-columns:repeat(3,1fr)}}
+.fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.fact b{display:block;font-size:30px;line-height:1.3;color:var(--accent)}
+.fact b small{font-size:16px;font-weight:700;color:var(--sub);margin:0 4px}
+.fact b small:first-child{margin-left:0}
+.fact p{margin:6px 0 0;font-size:15px}
+.honest{background:#fff;border:1px solid var(--line);border-left:6px solid var(--mark);border-radius:10px;padding:18px 22px}
+.honest p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.tag-free{background:#ececec;color:#3c434a}
+.tag-pro{background:var(--accent-soft);color:var(--accent)}
+.feature{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;padding:28px 0;border-top:1px dashed var(--line)}
+.feature:first-of-type{border-top:0}
+@media(min-width:860px){.feature{grid-template-columns:5fr 6fr;gap:36px}}
+.feature ul,.card ul{margin:0 0 12px;padding-left:1.2em}
+.feature li{margin-bottom:4px}
+.small-shot{max-width:420px}
+figure{margin:0}
+.alllist{columns:1;padding-left:1.2em;margin:0}
+@media(min-width:800px){.alllist{columns:2;column-gap:40px}}
+.alllist li{break-inside:avoid;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:16px;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--soft)}
+td.c,th.c{text-align:center;white-space:nowrap}
+.yes{color:var(--accent);font-weight:700}
+.no{color:#8c8f94}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:16px}
+@media(max-width:420px){th,td{padding:8px}td{overflow-wrap:anywhere}td.c,th.c{white-space:normal;width:4.8em}}
+.sm{font-size:14px;word-break:keep-all;overflow-wrap:normal}
+.plans{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
+@media(min-width:760px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff;display:flex;flex-direction:column}
+.plan.pop{border:2px solid var(--accent)}
+.plan h3{margin-bottom:4px}
+.plan .who{font-size:14px;color:var(--sub);margin-bottom:14px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.price b{font-size:24px}
+.price span.y{font-size:13px;color:var(--sub);display:block}
+.plan .btns{margin-top:auto;display:grid;gap:8px;padding-top:14px}
+.trialbox{background:var(--accent-soft);border:1px solid #c3d3e6;border-radius:12px;padding:24px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 12px}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 42px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.howto{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
+@media(min-width:860px){.howto{grid-template-columns:5fr 6fr}}
+dl.words{margin:0;display:grid;grid-template-columns:minmax(0,12em) 1fr;gap:6px 16px;font-size:16px}
+dl.words dt{font-family:ui-monospace,Consolas,monospace;font-weight:700;overflow-wrap:anywhere}
+dl.words dd{margin:0}
+@media(max-width:520px){dl.words{grid-template-columns:1fr;gap:2px}dl.words dt{white-space:normal;margin-top:8px}}
+details{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:12px 0 0}
+details ul{margin:12px 0 0;padding-left:1.2em}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.limits{background:var(--warm);border:1px solid #f0d4a8;border-radius:10px;padding:14px 18px;font-size:15px;margin-top:6px}
+.limits ul{margin:6px 0 0;padding-left:1.2em}
+.limits p{margin:0}
+footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
+.sticky{position:sticky;bottom:0;z-index:5;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 0;display:none}
+@media(max-width:760px){header.top .btn,.brand small{display:none}.sticky{display:block}.sticky .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between}.sticky .btn{flex:1}}
+</style>
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="./"><img width="256" height="256" src="img/icon.png" alt="">営業メールガード<small>by TYStudio</small></a>
+		<a class="btn btn-main btn-small" href="https://ja.wordpress.org/plugins/tystudio-eigyo-guard/">無料版を入れる</a>
+	</div>
+</header>
+
+<main>
+
+<section class="hero">
+	<div class="wrap hero-grid">
+		<div>
+			<span class="kicker">Contact Form 7 用・無料版あり</span>
+			<h1>お問い合わせフォームの営業メールに、<br>本物のお問い合わせを<wbr>埋もれさせない。</h1>
+			<p class="lead">「フォームより失礼いたします」で始まる売り込みが、お問い合わせフォームから毎日のように届く。営業メールガードは、そうした営業メールを見分けて、件名の先頭に<span class="mark">【営業の可能性】</span>と印を付けて届けます。判定はお使いのサイトの中だけで行い、メールは削除しません。</p>
+			<p>無料版には、メールの件数やフォームの数の上限も、使えない機能もありません。<strong>Pro</strong> は、営業メールを受信箱に入れず、サイトの中の「保留箱」で預かります。</p>
+			<div class="cta-row">
+				<a class="btn btn-main" href="https://ja.wordpress.org/plugins/tystudio-eigyo-guard/">無料版を入れる</a>
+				<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44607/plan/78596/?trial=free">Pro を14日 無料で試す</a>
+			</div>
+			<p class="note">無料版は WordPress 公式ディレクトリで配布。Pro のお試しはカードの登録なし（申し込み画面は英語です。<a href="#trial">進み方</a>）。</p>
+		</div>
+		<figure>
+			<div class="shot"><img width="1280" height="1400" src="img/free-status.webp" alt="営業メールガードの「状況」画面。「動いています」の表示、今月の実績（確認した送信・営業と判定・止めた自動返信）、営業メールの内訳、理由つきの直近の判定の一覧"></div>
+			<figcaption class="cap">無料版の「状況」画面（見本の架空のサイト）</figcaption>
+		</figure>
+	</div>
+</section>
+
+<section class="soft">
+	<div class="wrap">
+		<h2>こんなことで、困っていませんか</h2>
+		<ul class="pains">
+			<li>営業メールにまぎれて、お客様からのお問い合わせを見落としそうになる。返事が遅れてしまう。</li>
+			<li>迷惑メール対策を強めたいけれど、本物のお問い合わせまで消えてしまわないか心配。</li>
+			<li>フォームの自動返信が、売り込みの相手や、勝手にアドレスを使われた人にまで届いてしまう。</li>
+		</ul>
+		<p style="margin-top:20px">営業メールガードは、ふつうの迷惑メール対策ではありません。見分けるのは<strong>売り込みだけ</strong>で、それ以外のメールには手を出さないように作っています。</p>
+	</div>
+</section>
+
+<section>
+	<div class="wrap">
+		<h2>使い方は、3つの手順だけ</h2>
+		<ol class="howsteps">
+			<li>
+				<div>
+					<h3>入れて、3つの質問に答える</h3>
+					<p>Contact Form 7 を使っているサイトに入れて有効化し、「設定 → 営業メールガード」を開きます。最初に出る3つの質問に答えれば準備は終わりです。</p>
+					<ul>
+						<li>営業メールはどこに届けるか（いつもの受信箱に印を付けて／別のアドレスに）</li>
+						<li>フォームの上にお断り文を出すか</li>
+						<li>直近の判定の一覧を、画面に残すか</li>
+					</ul>
+					<p>質問を飛ばしても、標準の設定でそのまま動きます。印が付いたメールの見本を、自分あてに送って確かめることもできます。</p>
+				</div>
+				<figure><div class="shot"><img width="1280" height="1100" src="img/free-setup.webp" alt="最初の3つの質問。「営業メールはどこに届けますか？」「フォームの上にお断り文を出しますか？」「直近の判定の一覧を、この画面に残しますか？」と、「保存して始める」ボタン" loading="lazy"></div><figcaption class="cap">最初の3つの質問</figcaption></figure>
+			</li>
+			<li>
+				<div>
+					<h3>営業メールは、印が付いて届く</h3>
+					<p>営業メールと判定した送信も、いつもどおり届きます。件名の先頭に<span class="mark">【営業の可能性】</span>が付き、メールの末尾には、判定の理由と2つのリンクが添えられます。</p>
+					<p>メールソフトで件名の印を条件にすれば、専用のフォルダーに自動で分けられます。Gmail と Outlook での手順は、プラグインの「困ったとき」に載せています。営業メールだけを別のアドレスに届けることもできます。</p>
+				</div>
+				<figure><div class="shot"><img width="1200" height="900" src="img/mail-marked.webp" alt="件名に【営業の可能性】が付いて届いたメール。末尾に「【営業メールガード】営業メールの可能性があります」という理由と、送信元を覚えさせる2つのリンク" loading="lazy"></div><figcaption class="cap">印が付いて届いたメール（見本・架空の送信元です）</figcaption></figure>
+			</li>
+			<li>
+				<div>
+					<h3>間違えたら、ワンクリックで覚えさせる</h3>
+					<p>本物のお問い合わせに印が付いたら、メール末尾の「今後この送信元を判定しない」を押します。印が付かなかった営業メールには「今後も営業として扱う」を。「状況」の直近の判定の一覧にも、同じボタン（「営業ではない」「営業だった」）があります。</p>
+					<p>リンクを開くと、ご自身のサイトの画面で確認を求めます。管理者としてログインして確認するまで、何も変わりません。</p>
+					<p class="note">一覧から覚えさせられるのは、送信元のメールアドレスの @ より後ろ（会社のドメインなど）です。フリーメールの送信元は、メールのリンクから覚えさせます。</p>
+				</div>
+				<figure><div class="shot"><img width="1280" height="640" src="img/free-log.webp" alt="直近の判定の一覧。日時・フォーム・判定と理由・送信元のドメインが並び、行ごとに「営業ではない」「営業だった」のボタン" loading="lazy"></div><figcaption class="cap">「状況」の直近の判定の一覧</figcaption></figure>
+			</li>
+		</ol>
+	</div>
+</section>
+
+<section class="soft">
+	<div class="wrap">
+		<h2>安心して試せる理由</h2>
+		<div class="grid3">
+			<div class="card safe">
+				<h3>削除しません</h3>
+				<p>営業と判定しても、印を付けて届けます。本物のお問い合わせに誤って印が付いても、なくなることはありません。</p>
+			</div>
+			<div class="card safe">
+				<h3>文面をサイトの外に出しません</h3>
+				<p>判定はご自身のサイトの中だけで行います。文面を外部のサービスに送ることはなく、無料版のプラグインが外部に通信することもありません。</p>
+			</div>
+			<div class="card safe">
+				<h3>登録は要りません</h3>
+				<p>アカウントの登録も API キーも要りません。入れて有効化すれば、その場で動き始めます。</p>
+			</div>
+			<div class="card safe">
+				<h3>件数の上限はありません</h3>
+				<p>メールの件数にも、フォームの数にも上限はありません。たくさん届く月に、守りが止まることもありません。</p>
+			</div>
+			<div class="card safe">
+				<h3>理由が日本語で見えます</h3>
+				<p>「フォーム経由の連絡だと書いている」「文面全体が売り込みの書き方になっています」のように、なぜ印を付けたのかを日本語で示します。</p>
+			</div>
+			<div class="card safe">
+				<h3>ワンクリックで覚えさせられます</h3>
+				<p>間違えた判定は、メールのリンクか一覧のボタンで直せます。その送信元には、次から同じ間違いをしません。</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section>
+	<div class="wrap">
+		<h2>どうやって見分けているか</h2>
+		<div class="grid3">
+			<div class="card">
+				<h3>文面全体の書きぶり</h3>
+				<p>プラグインに同梱した小さな統計モデルで、文面が「売り込む側」の書き方か「頼む側」の書き方かを点数にします。数百通の営業メールと本物のお問い合わせから作ったもので、ご自身のサイトの中で動きます。訪問者の文面から勝手に学ぶことはありません。</p>
+			</div>
+			<div class="card">
+				<h3>売り込みの言い回し</h3>
+				<p>配信停止の案内、「フォームより失礼いたします」、ご提案、打ち合わせのお願い、料金や実績、有料の「取材」、M&amp;A や不動産の案内、相互リンクのお願いなど、営業メールによく出てくる言い回しの辞書を内蔵しています。</p>
+			</div>
+			<div class="card">
+				<h3>ビジネス文書らしさでは判定しない</h3>
+				<p>「ご担当者様」「貴社」や署名欄のような、かしこまった書き方だけでは印を付けません。見積もりを頼むお客様、求人への応募者、新聞社や銀行は、売り込みではないからです。</p>
+			</div>
+			<div class="card">
+				<h3>自動送信ツールを見破る</h3>
+				<p>フォームに、人には見えない入力欄を足します。営業メールを自動で送るツールはこの欄にも入力するので、文面にかかわらず営業と判定します。</p>
+			</div>
+			<div class="card">
+				<h3>送った人自身に選んでもらう</h3>
+				<p>フォームの「お問い合わせの種類」に「営業・ご提案」のような選択肢を足すと、それを選んだ送信には必ず印を付けます。正直に選ぶ送信者は少なくありません。</p>
+			</div>
+			<div class="card">
+				<h3>あなたが教える</h3>
+				<p>「常に営業として扱う送信元」「判定しない送信元」、よく届く営業メールに出てくる言葉、「この言葉があれば判定しない」言葉（商品名やお客様にお伝えしている合言葉など）を登録できます。</p>
+			</div>
+		</div>
+		<p style="margin-top:20px">判定の厳しさは「ゆるめ」「標準（おすすめ）」「きびしめ」の3段階から選べます。</p>
+	</div>
+</section>
+
+<section class="soft" id="accuracy">
+	<div class="wrap">
+		<h2>どのくらい見分けられるか（正直な数字）</h2>
+		<p>2026年11月、判定がそれまで一度も見ていない実際の文面で試した結果です（厳しさは「標準」）。</p>
+		<div class="facts">
+			<div class="fact"><b><small>18通中</small>17<small>通</small></b><p>全文がそろった営業メールのうち、営業と判定した数</p></div>
+			<div class="fact"><b><small>28通中</small>24<small>通</small></b><p>短い営業文のうち、営業と判定した数</p></div>
+			<div class="fact"><b><small>43通中</small>2<small>通</small></b><p>本物のお問い合わせのうち、誤って営業と判定した数</p></div>
+		</div>
+		<div class="honest">
+			<p>試験に使った文面は、そのあと判定をよくするための見本に加えています。</p>
+			<p>お客様の質問のように書かれた営業メールもあり、すべてを見分けることはできません。短い文面も見分けにくいものです。<strong>だから何も削除せず、理由を見せ、直しをワンクリックで覚える作りにしています。</strong>届いた文面がどう判定されるかは、プラグインの「文面を試す」でいつでも確かめられます。</p>
+		</div>
+	</div>
+</section>
+
+<section id="free">
+	<div class="wrap">
+		<span class="tag tag-free">無料版</span>
+		<h2>無料版で、ここまでできます</h2>
+		<p>機能の制限もお試し期間もありません。WordPress 公式ディレクトリから入れて、ずっと無料で使えます。</p>
+
+		<div class="feature">
+			<div>
+				<h3>1. 効いていることが「状況」で見える</h3>
+				<ul>
+					<li>今月の実績：確認した送信、営業と判定、止めた自動返信、短時間の連続送信の数</li>
+					<li>今月の営業メールの内訳（目安）：SEO・集客、ホームページ・動画などの制作、人材・採用、補助金・資金、コスト削減、業務効率化・IT ツール、取材・掲載、相互リンク、M&amp;A・不動産、セミナー・イベント、その他</li>
+					<li>直近の判定の一覧：理由つき。最大50件・30日まで</li>
+				</ul>
+				<p>一覧に残すのは、日時・フォーム・判定・理由・送信元のメールアドレスの @ より後ろ（フリーメールは「フリーメール」とだけ）です。本文・件名・お名前・メールアドレス全体・IP アドレスは残しません。一覧はオフにでき、オフにすると削除されます。</p>
+				<p>ダッシュボードにも、今月の数と直近3件の判定を出す小窓が付きます。</p>
+			</div>
+			<figure class="small-shot"><div class="shot"><img width="600" height="460" src="img/free-widget.webp" alt="ダッシュボードの「営業メールガード」の小窓。今月の数と直近3件の判定" loading="lazy"></div><figcaption class="cap">ダッシュボードの小窓</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>2. 届いた文面を貼り付けて「文面を試す」</h3>
+				<p>届いたメールの件名・送信元のメールアドレス・本文を貼り付けると、保存済みの設定でどう判定されるかと、その理由がわかります。文面は保存も送信もしません。</p>
+				<p class="note">ここで確かめないもの：お名前の欄、「お問い合わせの種類」などの選択欄、人には見えない入力欄、判定から外したフォーム、送信回数の制限。</p>
+			</div>
+			<figure><div class="shot"><img width="1280" height="1100" src="img/free-try.webp" alt="「文面を試す」の画面。件名・送信元のメールアドレス・本文の欄と、「営業メールと判定」の結果と理由" loading="lazy"></div><figcaption class="cap">「文面を試す」</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>3. フォームごとの備えと「判定しない」</h3>
+				<p>Contact Form 7 のフォームごとに、メール欄・自動返信（メール (2)）・「営業」の選択肢・お断り文があるかどうかを一覧にします。「なし」があっても問題はなく、それぞれ何を意味するかを書いています。</p>
+				<p>求人への応募や取引先の募集など、売り込みも受け付けたいフォームは「判定しない」にできます。そのフォームからの送信には印も添え書きも付けません。自動返信の保護はそのまま働きます。</p>
+			</div>
+			<figure><div class="shot"><img width="1280" height="700" src="img/free-forms.webp" alt="「フォーム」の画面。フォームごとにメール欄・自動返信・「営業」の選択肢・お断り文の有無と、「判定しない」のチェック" loading="lazy"></div><figcaption class="cap">「フォーム」</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>4. 自動返信を悪用させない</h3>
+				<p>他人のメールアドレスをフォームに入れて送信し、お店の自動返信にその文面を運ばせる手口があります。次の場合は自動返信（メール (2)）を送りません。お店あてのメールは届きます。</p>
+				<ul>
+					<li>営業と判定した送信</li>
+					<li>お名前か件名にリンクがあるとき</li>
+					<li>日本語がまったく含まれていないとき</li>
+					<li>同じ送信元から短時間に何度も送信されたとき（1つのフォームにつき10分間に何回までかを決められます）</li>
+				</ul>
+				<p class="note">連続送信を数えるために、送信元の IP アドレスを元に戻せない形に変換した値を10分間だけ使います。IP アドレスそのものは保存しません。</p>
+			</div>
+			<figure><div class="shot"><img width="1280" height="900" src="img/free-settings.webp" alt="「設定」の自動返信の悪用対策。自動返信を送らない条件のチェックと、同じ送信元からの送信の回数" loading="lazy"></div><figcaption class="cap">「設定」の自動返信の悪用対策</figcaption></figure>
+		</div>
+
+		<h3 style="margin-top:28px">無料版の機能（すべて）</h3>
+		<ul class="alllist">
+			<li>3段階の厳しさ（ゆるめ・標準・きびしめ）で営業メールを判定</li>
+			<li>初回の3つの質問と、印が付いたメールの見本</li>
+			<li>件名に付ける印（初期設定は【営業の可能性】。自由に変えられます）</li>
+			<li>営業メールだけを別のアドレスに届ける（任意）</li>
+			<li>メールソフトの振り分けに使える「X-Eigyo-Guard」ヘッダー</li>
+			<li>届くメールの末尾に、理由とワンクリックで覚えさせるリンク（自動返信には付きません。オフにもできます）</li>
+			<li>「常に営業として扱う送信元」と「判定しない送信元」（フリーメールのサービスを丸ごと入れてしまう間違いは防ぎます）</li>
+			<li>追加する言葉と、あれば判定しない言葉</li>
+			<li>営業を意味する「お問い合わせの種類」の選択肢（「営業・ご提案」など）</li>
+			<li>自動送信ツールを見破る、人には見えない入力欄（画面の外に置き、読み上げソフトからも隠し、Tab キーでも移動しません。オフにもできます）</li>
+			<li>フォームに表示するお断り文（チェック1つで全フォームに、またはタグ <code>[eigyo_guard_notice]</code> で好きな場所に）</li>
+			<li>自動返信の悪用対策と、送信元ごとの送信回数の制限</li>
+			<li>「状況」：今月の数、営業メールの内訳（目安）、直近の判定の一覧（文面は保存しません）</li>
+			<li>「フォーム」：フォームごとの備えと、判定から外すフォーム</li>
+			<li>「文面を試す」：件名・送信元・本文を貼り付けて判定を確かめる</li>
+			<li>「困ったとき」：Gmail と Outlook での振り分けの手順、ご質問用の情報をコピーするボタン（文面やメールアドレスは含みません）</li>
+			<li>ダッシュボードの小窓（今月の数と直近3件）</li>
+			<li>プライバシーポリシーの文例（「設定 → プライバシー」に追加）</li>
+			<li>最初から日本語の画面（日本語訳を同梱）</li>
+		</ul>
+		<p class="note" style="margin-top:16px">お断り文の初期の文面は「当フォームからの営業・売り込み・勧誘はお断りします。セールス目的の送信はご遠慮ください。」です。お断り文があるフォームを避ける送信ツールがあります。</p>
+
+		<div class="limits" style="margin-top:20px">
+			<p><strong>使うために必要なもの</strong></p>
+			<ul>
+				<li>Contact Form 7（無料のフォームプラグイン）。ほかのフォームプラグインには、いまは対応していません。</li>
+				<li>WordPress 6.8 以降、PHP 7.4 以降</li>
+			</ul>
+		</div>
+
+		<p style="margin-top:24px"><a class="btn btn-main" href="https://ja.wordpress.org/plugins/tystudio-eigyo-guard/">無料版を入れる（WordPress 公式ディレクトリ）</a></p>
+		<p class="note">WordPress の管理画面の「プラグイン → 新規追加」で「Eigyo Guard」と検索しても入れられます。</p>
+	</div>
+</section>
+
+<section class="soft" id="pro">
+	<div class="wrap">
+		<span class="tag tag-pro">Pro</span>
+		<h2>Pro は、営業メールを受信箱に入れない</h2>
+		<p>営業メールガード Pro は、無料版に足して使う追加プラグインです。営業と判定したメールを、メールで届けずにサイトの中の「保留箱」で預かります。受信箱には、本物のお問い合わせだけが届くようになります。</p>
+
+		<div class="feature">
+			<div>
+				<h3>1. 保留箱で預かり、いつでも届け直せる</h3>
+				<p>預かったメールは、保留箱で読む・届け直す・削除することができます。間違って預かった問い合わせも、ワンクリックで届け直せます。</p>
+				<ul>
+					<li>届け直したメールは、件名の印と判定の説明を外し、ふつうのお問い合わせとして届きます。保留箱から届け直したことを示す1行と、「X-Eigyo-Guard: released」のヘッダーが付くので、営業メールを分けるルールにも引っかかりません</li>
+					<li>「届け直して、今後この送信元を営業と判定しない」「削除して、今後もこの送信元を営業として扱う」で、使いながら覚えさせられます</li>
+					<li>送った人には、いつもどおりフォームの「送信しました」が表示されます。ほかに知らせることはありません</li>
+				</ul>
+			</div>
+			<figure><div class="shot"><img width="1280" height="1000" src="img/pro-item.webp" alt="保留箱で1通を開いたところ。受信日時・フォーム・送信元・件名・預かった理由・本文と、「営業ではない：メールで届け直す」「届け直して、今後…を営業と判定しない」「削除」などのボタン" loading="lazy"></div><figcaption class="cap">預かったメールを開いたところ（見本・架空の送信元です）</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>2. まとめて操作、検索、絞り込み</h3>
+				<ul>
+					<li>選んだメールをまとめて届け直す・削除する・送信元を覚えさせる</li>
+					<li>送信元・件名・本文で検索し、フォームや理由で絞り込み</li>
+					<li>一覧に、送信元の名前と本文の書き出し、預かった理由が並びます</li>
+					<li>日付で並べ替え、20通ずつ表示</li>
+				</ul>
+				<p>保留箱の上には、今月と前の2か月で預かった数と、そのうち届け直した数が出ます。届け直しが多いときは、判定の厳しさを1段ゆるめることを提案し、ボタン1つで変えられます。</p>
+			</div>
+			<figure><div class="shot"><img width="1280" height="900" src="img/pro-box.webp" alt="営業メール保留箱の一覧。「保留箱を使っています」の表示、預かった数と届け直した数、検索欄とフォーム・理由の絞り込み、送信元・件名・本文の書き出し・理由が並ぶ" loading="lazy"></div><figcaption class="cap">営業メール保留箱（見本・架空のデータです）</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>3. 毎日（または週1回）のまとめメール</h3>
+				<p>預かったメールの一覧を、朝にメールでお知らせします。預かりがなかった日は送りません。本物の問い合わせがまじっていても、翌朝には気づけます。</p>
+				<ul>
+					<li>1通ごとに日時・送信元・件名・本文の書き出しと、開くためのリンク（新しい30通まで。それより多いときは残りの数）</li>
+					<li>3日以内に自動で削除されるものの数</li>
+					<li>毎日（初期設定）・週1回・送らない から選べ、送り先も変えられます</li>
+				</ul>
+			</div>
+			<figure><div class="shot"><img width="1200" height="1000" src="img/pro-digest.webp" alt="まとめメール。「営業メールを3通預かりました（営業メールガード）」の件名と、1通ごとの日時・送信元・件名・本文の書き出し・リンク" loading="lazy"></div><figcaption class="cap">まとめメール（見本・架空の送信元です）</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>4. フォームごとの設定と、ほかのサイトへの書き写し</h3>
+				<ul>
+					<li><strong>預からないフォーム：</strong>取引先の募集や採用応募のフォームなど、いつも受信箱に届けたいフォームを選べます（いつもどおり印を付けて届けます）</li>
+					<li><strong>預かる日数：</strong>決めた日数（初期設定は30日、1〜365日）がたつと自動で削除します</li>
+					<li><strong>設定を別のサイトに写す：</strong>営業メールガードと Pro の設定（追加した言葉や送信元の一覧を含む）を書き出して、管理しているほかのサイトに取り込めます。メールアドレスの設定と「預からないフォーム」は写しません</li>
+				</ul>
+			</div>
+			<figure><div class="shot"><img width="1280" height="1000" src="img/pro-settings.webp" alt="「設定 → 営業メールガード」の Pro の欄。保留箱のオン・オフ、預かる日数、まとめメール、預からないフォーム、設定を別のサイトに写す" loading="lazy"></div><figcaption class="cap">Pro の設定（「設定 → 営業メールガード」の下のほう）</figcaption></figure>
+		</div>
+
+		<div class="limits">
+			<p><strong>Pro について知っておいてほしいこと</strong></p>
+			<ul>
+				<li>添付ファイルのあるメールは預からず、いつもどおり印を付けて届けます。</li>
+				<li>預かったメールは、このサイトのデータベースに保存します。ほかのサービスには送りません。WordPress の個人データのエクスポートと消去に対応し、プライバシーポリシーの文例も追加します。</li>
+				<li>ライセンスが有効でなくなったときも、預かっているメールは保留箱に残り、読む・届け直す・削除することができます。その間は自動で削除されません。新しい営業メールは、無料版と同じように印を付けて届きます。</li>
+				<li>Pro を「プラグイン → 削除」で削除すると、保留箱のメールも含めて Pro が保存したものはすべて消えます。残したいメールは先に届け直すか、削除せずに停止のままにしてください（停止では何も消えません）。</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section>
+	<div class="wrap narrow">
+		<h2>無料版と Pro のちがい</h2>
+		<p><strong>無料版に制限はありません。</strong>Pro は無料版から何も取り上げず、「受信箱に入れずに預かる」ための機能を足すだけです。</p>
+		<div class="tablewrap">
+		<table>
+			<thead><tr><th></th><th class="c">無料版</th><th class="c">Pro</th></tr></thead>
+			<tbody>
+				<tr><td>営業メールの判定（3段階の厳しさ）・件数とフォームの数の上限なし</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>件名の印・別のアドレスへの振り分け・X-Eigyo-Guard ヘッダー</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>理由とワンクリックで覚えさせるリンク</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>送信元・言葉の登録、「営業・ご提案」の選択肢</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>人には見えない入力欄・お断り文</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>自動返信の悪用対策・送信回数の制限</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>「状況」・「フォーム」・「文面を試す」・「困ったとき」・ダッシュボードの小窓</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>営業メールをメールで届けず、保留箱で預かる</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>保留箱で読む・印を外して届け直す・削除する・覚えさせる</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>まとめての操作・検索・フォームと理由での絞り込み</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>毎日または週1回のまとめメール</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>フォームごとの「預からない」</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>このサイトで預かった数・届け直した数と、厳しさの提案</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>決めた日数での自動削除</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>設定を別のサイトに写す（書き出し・取り込み）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>サポート</td><td class="c"><span class="sm">フォーラム<br>（日本語可）</span></td><td class="c"><span class="sm">問い合わせ<wbr>フォーム<br>（メール）</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p class="note" style="margin-top:12px">Pro は無料版に足して使う追加プラグインです。無料版「TYStudio 営業メールガード」と Contact Form 7 を有効にしたまま、Pro を入れてください。</p>
+	</div>
+</section>
+
+<section class="soft" id="trial">
+	<div class="wrap narrow">
+		<div class="trialbox">
+			<h2>Pro を 14日間、無料で試せます</h2>
+			<p>カードの登録は要りません。メールアドレスだけで始められます。</p>
+			<ol class="steps">
+				<li>下のボタンから申し込みます。画面は英語で、入れるのは Email address（メールアドレス）、First name（名）、Last name（姓）だけです。お知らせメールが要らなければ「Do NOT send me …」を選び、「Start Trial」を押します。</li>
+				<li>届いたメールから Pro のファイル（ZIP）をダウンロードし、「プラグイン → 新規追加 → プラグインのアップロード」で入れて有効化します。無料版と Contact Form 7 は有効のままにしておきます。</li>
+				<li>「設定 → 営業メール保留箱」を開き、メールにあるライセンスキーを入れます。</li>
+				<li>「保留箱を使いますか？」のご案内が出たら、「保留箱を使う」を押します。</li>
+			</ol>
+			<p><a class="btn btn-main" href="https://checkout.freemius.com/plugin/44607/plan/78596/?trial=free">14日間 無料で試す</a></p>
+			<p class="note">お試しが終わって購入しなかった場合、新しい営業メールは預からず、無料版と同じように印を付けて届けます。すでに預かっているメールは保留箱に残り、読む・届け直す・削除することができます（「設定 → 預かり中の営業メール」）。自動で削除されることはありません。自動で課金されることもありません。</p>
+		</div>
+	</div>
+</section>
+
+<section id="price">
+	<div class="wrap">
+		<h2>価格</h2>
+		<!-- PRICES: owner to confirm -->
+		<!-- 年額 $19 / $39 / $79 は Freemius の現在の設定。買い切り $39 / $79 / $159 と 14日お試しはプラン 78596 にまだ設定していない（金額は未確定）。円は 1ドル＝150円で計算し100円単位に切り上げ（姉妹ページと同じ）。 -->
+		<p>年額と買い切りから選べます。円はおおよその金額（1ドル＝150円で計算した目安）で、実際の請求額はカード会社のレートで決まります。</p>
+		<div class="plans">
+			<div class="plan pop">
+				<h3>1サイト</h3>
+				<div class="who">お店・会社のサイトが1つの方</div>
+				<div class="price"><div>年額<span class="y">毎年更新</span></div><div><b>$19</b><span class="y">約2,900円</span></div></div>
+				<div class="price"><div>買い切り<span class="y">一度の支払い</span></div><div><b>$39</b><span class="y">約5,900円</span></div></div>
+				<div class="btns">
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44607/plan/78596/?licenses=1&amp;billing_cycle=annual">年額で購入</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44607/plan/78596/?licenses=1&amp;billing_cycle=lifetime">買い切りで購入</a>
+				</div>
+			</div>
+			<div class="plan">
+				<h3>5サイト</h3>
+				<div class="who">複数のお店・サイトをお持ちの方</div>
+				<div class="price"><div>年額</div><div><b>$39</b><span class="y">約5,900円</span></div></div>
+				<div class="price"><div>買い切り</div><div><b>$79</b><span class="y">約11,900円</span></div></div>
+				<div class="btns">
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44607/plan/78596/?licenses=5&amp;billing_cycle=annual">年額で購入</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44607/plan/78596/?licenses=5&amp;billing_cycle=lifetime">買い切りで購入</a>
+				</div>
+			</div>
+			<div class="plan">
+				<h3>サイト数無制限</h3>
+				<div class="who">お客様のサイトを制作・管理する方</div>
+				<div class="price"><div>年額</div><div><b>$79</b><span class="y">約11,900円</span></div></div>
+				<div class="price"><div>買い切り</div><div><b>$159</b><span class="y">約23,900円</span></div></div>
+				<div class="btns">
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44607/plan/78596/?licenses=unlimited&amp;billing_cycle=annual">年額で購入</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44607/plan/78596/?licenses=unlimited&amp;billing_cycle=lifetime">買い切りで購入</a>
+				</div>
+			</div>
+		</div>
+		<ul class="note" style="margin-top:18px">
+			<li>購入から14日以内なら、理由を問わず全額返金します。</li>
+			<li>年額を更新しなかった場合も、Pro の機能はそのまま使い続けられます。止まるのは更新（新しい版）とサポートだけです。</li>
+			<li>買い切りは、追加の支払いなしで新しい版も受け取れます。</li>
+			<!-- CONTACT FORM URL: to be added -->
+			<!-- <li>購入前に確かめたいことがあれば、<a href="CONTACT_FORM_URL">お問い合わせフォーム</a>からどうぞ。日本語で受け付けます。</li> -->
+		</ul>
+		<!-- /PRICES -->
+	</div>
+</section>
+
+<section class="soft">
+	<div class="wrap">
+		<h2>購入画面の進み方（画面は英語です）</h2>
+		<p>お支払いは、ソフトウェア販売の代行会社 Freemius（米国）の画面で行います。日本語にはまだ対応していないので、入れる欄を日本語で説明します。</p>
+		<div class="howto">
+			<div>
+				<dl class="words">
+					<dt>Email address</dt><dd>メールアドレス（ライセンスキーと領収書が届きます）</dd>
+					<dt>First name</dt><dd>名（例：Taro）</dd>
+					<dt>Last name</dt><dd>姓（例：Yamada）</dd>
+					<dt>No thanks</dt><dd>入力途中の内容を保存してお知らせメールを送る機能を断るときに押します（押さなくても購入できます）</dd>
+					<dt>Card / PayPal</dt><dd>カードか PayPal を選びます</dd>
+					<dt>Credit or debit card number</dt><dd>カード番号</dd>
+					<dt>Expiry</dt><dd>有効期限（月/年）</dd>
+					<dt>Security code</dt><dd>カード裏面の3桁の番号（American Express は表面の4桁）</dd>
+					<dt>Country</dt><dd>国（Japan のままで大丈夫です）</dd>
+					<dt>Postal code</dt><dd>郵便番号（例：1000001）</dd>
+					<dt>Unlimited</dt><dd>オンにするとサイト数無制限に変わり、差額が加わります。1サイトならオフのまま</dd>
+					<dt>Review Order</dt><dd>注文内容の確認へ進みます。次の画面で支払いを確定します</dd>
+					<dt>Single Site</dt><dd>右側のサイト数（5-Sites・Unlimited Sites に変えられます）</dd>
+					<dt>Annual</dt><dd>年額（買い切りのときは One Time payment と出ます）</dd>
+					<dt>Total</dt><dd>お支払い額（ドル）</dd>
+				</dl>
+				<p class="note" style="margin-top:14px">「Have a promotional code?」はクーポン入力欄、「Enter license key」は更新するときの入力欄です。どちらも使わなくてかまいません。</p>
+			</div>
+			<figure><div class="shot"><img width="1200" height="600" src="img/checkout.webp" alt="Freemius の購入画面（英語）。メールアドレス・名前・カード情報の入力欄と、営業メールガード Pro 1サイト・年額の注文内容" loading="lazy"></div><figcaption class="cap">実際の購入画面（1サイト・年額の場合）</figcaption></figure>
+		</div>
+	</div>
+</section>
+
+<section>
+	<div class="wrap narrow">
+		<h2>よくある質問</h2>
+		<details><summary>どのフォームに対応していますか？</summary><p>Contact Form 7 のフォームだけです。ほかのフォームプラグインや、外部のフォームサービスには、いまは対応していません。Contact Form 7 のフォームなら、いくつあっても判定します。</p><p>営業メールガードは Contact Form 7 と組み合わせて使う、TYStudio が作った独立したプラグインです。Contact Form 7 の開発チームが作ったものではありません。</p></details>
+		<details><summary>本物のお問い合わせが、営業と判定されたらどうなりますか？</summary><p>無料版では、件名に印が付くだけで、メールはいつもどおり届きます。メール末尾の「営業ではなかった場合 → 今後 … を判定しない」か、「状況」の一覧の「営業ではない」を押してください。その送信元には今後印を付けません。何度も起きるときは、厳しさを「ゆるめ」にしてください。</p><p>Pro で保留箱を使っている場合は、保留箱に預かり、まとめメールにも載ります。「届け直す」を押すと、印を外したふつうのお問い合わせとして届きます。取引先やお得意様なら「届け直して、今後 … を営業と判定しない」を選ぶと、次からは預かりません。</p></details>
+		<details><summary>メールが消えてしまうことはありますか？</summary><p>無料版は何も削除しません。営業と判定したメールも、印を付けて届けます。</p><p>Pro の保留箱で預かったメールは、決めた日数（初期設定は30日）がたつと自動で削除します。それまではいつでも届け直せます。まとめメールには、3日以内に自動で削除されるものの数も書いています。</p></details>
+		<details><summary>文面が外部に送られることはありますか？</summary><p>ありません。判定はすべてご自身のサイトの中で行い、無料版のプラグインが外部に通信することはありません。Pro が外部と通信するのは、ライセンスの確認と更新のために Freemius とやりとりするときだけです。預かったメールを外部に送ることはありません。</p></details>
+		<details><summary>何を保存しますか？</summary>
+			<p>無料版が保存するのは次のものだけです。</p>
+			<ul>
+				<li>設定（作成した送信元の一覧を含む）</li>
+				<li>月ごとの数（数だけ）</li>
+				<li>直近の判定の一覧（オンにしている場合）：日時・フォーム・判定・理由の種類・送信元のメールアドレスの @ より後ろ。最大50件・30日まで。本文・件名・お名前・メールアドレス全体・IP アドレスは残しません</li>
+				<li>連続送信を数えるための、IP アドレスを元に戻せない形に変換した値（10分間だけ）</li>
+			</ul>
+			<p>Pro の保留箱は、預かったメールの日時・フォーム・入力されたお名前とメールアドレス・件名と本文・届くはずだったメールの内容・営業と判定した理由を、サイトのデータベースに保存します。削除したあとは、月ごとの件数（預かった数と届け直した数）だけが残ります。</p>
+			<p>無料版を削除すると、無料版が保存したものはすべて削除されます。どちらのプラグインも、プライバシーポリシーの文例を「設定 → プライバシー」に追加します。</p>
+		</details>
+		<details><summary>フォームの自動返信はどうなりますか？</summary><p>ふつうのお客様には、いつもどおり自動返信が届きます。自動返信（メール (2)）を送らないのは、営業と判定した送信、お名前か件名にリンクがある送信、日本語がまったく含まれていない送信、同じ送信元から短時間に何度も送信があったときです。お店あてのメールは届きます。「判定しない」にしたフォームでも、この保護は働きます。</p></details>
+		<details><summary>Pro をやめたら、預かったメールはどうなりますか？</summary><p>ライセンスが有効でなくなっても（止めた場合や、サイトを移した場合も）、預かったメールは保留箱に残り、読む・届け直す・削除することができます（「設定 → 預かり中の営業メール」）。その間は自動で削除されません。新しい営業メールは、無料版と同じように印を付けて届きます。</p><p>年額を更新しなかったときは、Pro の機能はそのまま使えます。止まるのは新しい版の受け取りとサポートです。</p><p>ただし、Pro を「プラグイン → 削除」で削除すると、保留箱のメールも消えます。残したいメールは先に届け直してください。停止するだけなら、何も消えません。</p></details>
+		<details><summary>お試しが終わったらどうなりますか？</summary><p>購入しなければ、新しい営業メールは預からず、無料版と同じように印を付けて届けます。すでに預かっているメールは保留箱に残り、読む・届け直す・削除することができます。自動で削除されることも、自動で課金されることもありません。あとからライセンスを有効にすれば、また預かり始めます。</p></details>
+		<details><summary>返金はできますか？</summary><p>購入から14日以内なら、理由を問わず全額返金します。お支払いはドル建てのため、円で戻る額は、為替によって請求のときと変わることがあります。</p></details>
+		<details><summary>複数のサイトで使えますか？</summary><p>無料版は、何サイトでも無料で使えます。Pro は、1サイト・5サイト・サイト数無制限のライセンスから選べます。Pro の「設定を別のサイトに写す」で、追加した言葉や送信元の一覧を含む設定を、ほかのサイトにそのまま取り込めます。</p></details>
+		<details><summary>管理画面は日本語ですか？</summary><p>はい。無料版も Pro も日本語訳を同梱していて、WordPress の言語が日本語なら最初から日本語で表示されます。件名の印とお断り文も、最初から日本語です。</p></details>
+		<details><summary>問い合わせはどこからできますか？</summary><p>無料版のご質問は、<a href="https://ja.wordpress.org/support/plugin/tystudio-eigyo-guard/">ja.wordpress.org のサポートフォーラム</a>に日本語で書き込めます。プラグインの「困ったとき」に、答えやすくなる情報（バージョンと設定。文面やメールアドレスは含みません）をコピーするボタンがあります。</p><p>Pro（お試しを含む）をお使いの方は、「設定 → 営業メールガード」の Pro の欄のいちばん下にある「お問い合わせ」からどうぞ。フォームは英語表示ですが、日本語で書いてかまいません（件名と、50文字以上の本文が必要です）。返信はメールで届きます。</p><!-- CONTACT FORM URL: to be added --></details>
+	</div>
+</section>
+
+<section>
+	<div class="wrap narrow" style="text-align:center">
+		<h2>まずは無料版で、今日から振り分けを始められます。</h2>
+		<p>受信箱に営業メールを入れたくなくなったら、Pro を14日間ためしてからお決めください。カードの登録はいりません。</p>
+		<div class="cta-row" style="justify-content:center">
+			<a class="btn btn-main" href="https://ja.wordpress.org/plugins/tystudio-eigyo-guard/">無料版を入れる</a>
+			<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44607/plan/78596/?trial=free">Pro を14日 無料で試す</a>
+		</div>
+	</div>
+</section>
+
+</main>
+
+<div class="sticky"><div class="wrap"><a class="btn btn-main btn-small" href="https://ja.wordpress.org/plugins/tystudio-eigyo-guard/">無料版を入れる</a><a class="btn btn-sub btn-small" href="#trial">Pro を試す</a></div></div>
+
+<footer class="bottom">
+	<div class="wrap">
+		<p>営業メールガード ／ 制作：TYStudio</p>
+		<p>TYStudio のほかのプラグイン：<a href="https://tystudio-jp.github.io/eigyo-calendar/">営業日カレンダー Pro</a> ／ <a href="https://tystudio-jp.github.io/kessai-guard/">Kessai Guard（WooCommerce の決済ガード）</a></p>
+		<p>Pro の販売・決済は、ソフトウェア販売代行の Freemius, Inc.（米国）が販売元として行います。画面写真のサイト・送信元・データはすべて架空のものです。営業メールガードは Contact Form 7 の開発チームとは関係のない、独立したプラグインです。WordPress は WordPress Foundation の商標です。</p>
+	</div>
+</footer>
+
+</body>
+</html>
