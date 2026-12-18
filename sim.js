@@ -544,34 +544,73 @@
     var elSitesVal = document.getElementById('eg-calc-sites-val');
     var elDailyVal = document.getElementById('eg-calc-daily-val');
     var elOut = document.getElementById('eg-calc-out');
+    var elTitle = document.getElementById('eg-cost-title');
+    var elBars = document.getElementById('eg-cost-bars');
+    var elCloudLbl = document.getElementById('eg-bar-cloud-lbl');
+    var elCloudVal = document.getElementById('eg-bar-cloud-val');
+    var elYearLbl = document.getElementById('eg-bar-year-lbl');
+    var elYearVal = document.getElementById('eg-bar-year-val');
+    var elYearFill = document.getElementById('eg-bar-year-fill');
+    var elLifeLbl = document.getElementById('eg-bar-life-lbl');
+    var elLifeVal = document.getElementById('eg-bar-life-val');
+    var elLifeFill = document.getElementById('eg-bar-life-fill');
     if (!elSites || !elDaily || !elOut) return;
 
     function update() {
       var sites = parseInt(elSites.value, 10) || 1;
       var daily = parseInt(elDaily.value, 10) || 5;
-      elSitesVal.textContent = sites >= 10 ? '10サイト以上' : sites + 'サイト';
+      var siteTxt = sites >= 10 ? '10サイト以上' : sites + 'サイト';
+      elSitesVal.textContent = siteTxt;
       elDailyVal.textContent = '1日 ' + daily + '通';
 
-      var proOnceYen, proPlanName, proUrl;
+      var proOnceYen, proYearYen, proYearUsd, proLifeUsd, proPlanName, proUrl;
       if (sites === 1) {
         proOnceYen = 5900;
+        proYearYen = 2900;
+        proYearUsd = '$19/年';
+        proLifeUsd = '$39';
         proPlanName = '1サイト 買い切り（$39・約5,900円）';
         proUrl = 'https://checkout.freemius.com/plugin/44607/plan/78596/?billing_cycle=lifetime';
       } else if (sites <= 5) {
         proOnceYen = 11900;
+        proYearYen = 5900;
+        proYearUsd = '$39/年';
+        proLifeUsd = '$79';
         proPlanName = '5サイト 買い切り（$79・約11,900円）';
         proUrl = 'https://checkout.freemius.com/plugin/44607/plan/78596/?billing_cycle=lifetime&licenses=5';
       } else {
         proOnceYen = 23900;
+        proYearYen = 11900;
+        proYearUsd = '$79/年';
+        proLifeUsd = '$159';
         proPlanName = 'サイト数無制限 買い切り（$159・約23,900円）';
         proUrl = 'https://checkout.freemius.com/plugin/44607/plan/78596/?billing_cycle=lifetime&licenses=unlimited';
       }
 
-      // Representative cloud baseline: 5,000 JPY/mo (1 site) or 10,000 JPY/mo (unlimited sites)
-      var cloudMonthly = sites === 1 ? 5000 : (sites <= 2 ? sites * 5000 : 10000);
+      // Representative cloud baseline: 5,000 JPY/mo (1 site) or 10,000 JPY/mo (2+ sites flat)
+      var cloudMonthly = sites === 1 ? 5000 : 10000;
       var cloud3y = cloudMonthly * 36;
+      var proYear3y = proYearYen * 3;
       var diff3y = cloud3y - proOnceYen;
       var annualHours = Math.round((sites * daily * 30 * 365) / 3600); // 30 sec per sales mail
+
+      if (elTitle) elTitle.textContent = '3年間つかったときの累計コスト比較（' + siteTxt + '目安）';
+      if (elCloudLbl) elCloudLbl.textContent = 'クラウド AI 型（月' + cloudMonthly.toLocaleString() + '円目安）';
+      if (elCloudVal) elCloudVal.textContent = '約 ' + cloud3y.toLocaleString() + ' 円';
+      if (elYearLbl) elYearLbl.textContent = '営業メールガード Pro 年額（' + proYearUsd + '）';
+      if (elYearVal) elYearVal.textContent = '約 ' + proYear3y.toLocaleString() + ' 円（3年分）';
+      if (elYearFill) elYearFill.style.width = Math.max(2, (proYear3y / cloud3y) * 100).toFixed(1) + '%';
+      if (elLifeLbl) elLifeLbl.textContent = '営業メールガード Pro 買い切り（' + proLifeUsd + '）';
+      if (elLifeVal) elLifeVal.textContent = '約 ' + proOnceYen.toLocaleString() + ' 円のみ（追加費用なし）';
+      if (elLifeFill) elLifeFill.style.width = Math.max(2, (proOnceYen / cloud3y) * 100).toFixed(1) + '%';
+      if (elBars) {
+        elBars.setAttribute(
+          'aria-label',
+          '3年間累計コスト比較（' + siteTxt + '）：クラウド型は約' + cloud3y.toLocaleString() +
+          '円、Pro年額は約' + proYear3y.toLocaleString() +
+          '円、Pro買い切りは約' + proOnceYen.toLocaleString() + '円、無料版は0円'
+        );
+      }
 
       elOut.innerHTML =
         '<div class="calc-grid">' +
