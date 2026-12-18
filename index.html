@@ -357,6 +357,69 @@ footer.bottom p{margin-bottom:10px}
 	.sticky .wrap{display:flex;gap:8px;align-items:center}
 	.sticky .btn{flex:1;min-height:42px;padding:8px 10px;font-size:13.5px}
 }
+/* ---------- zoomable mobile picture ---------- */
+.zoom-link{position:relative;display:block;text-decoration:none;color:inherit}
+.zoom-link picture{display:block}
+.zoom-hint{position:absolute;right:10px;bottom:10px;background:rgba(7,18,32,.78);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.03em;backdrop-filter:blur(4px);pointer-events:none;opacity:.92;transition:opacity .15s var(--ease)}
+.zoom-link:hover .zoom-hint{opacity:1;background:var(--midnight)}
+
+/* ---------- live offline simulator ---------- */
+.live-wrap{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+.live-wrap > *{min-width:0}
+@media(min-width:920px){.live-wrap{grid-template-columns:11fr 10fr;gap:26px}}
+.live-form{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--sh-1)}
+@media(max-width:600px){.live-form{padding:16px}}
+.sample-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.sample-btn{cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid #c6d7ea;border-radius:999px;padding:7px 13px;transition:all .15s var(--ease)}
+.sample-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sample-btn.ghost{background:#fff;color:var(--sub);border-color:var(--line-2)}
+.sample-btn.ghost:hover{background:var(--soft);color:var(--ink)}
+.field-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+@media(min-width:600px){.field-grid{grid-template-columns:1fr 1fr}}
+.f-row{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.f-row label{font-size:13.5px;font-weight:700;color:var(--ink)}
+.f-row input,.f-row select,.f-row textarea{width:100%;font-family:inherit;font-size:15px;line-height:1.6;padding:10px 12px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:#fff;color:var(--ink)}
+.f-row textarea{min-height:142px;resize:vertical}
+.f-row input:focus,.f-row select:focus,.f-row textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(27,58,92,.14)}
+.live-privacy{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ok);background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:var(--r-sm);padding:8px 12px;font-weight:600}
+.live-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-1)}
+.live-card.is-sales{border-top:5px solid var(--mark)}
+.live-card.is-real{border-top:5px solid var(--ok)}
+.live-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.live-head .verdict-badge{margin-bottom:0}
+.live-score{font-size:14.5px;color:var(--sub);padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.live-score strong{color:var(--ink)}
+.live-preview{background:var(--soft);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;font-size:14px;display:grid;gap:6px;margin-bottom:14px}
+.live-k{font-weight:700;color:var(--sub)}
+.live-reasons-title{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.pt-pos{display:inline-block;font-size:11.5px;font-weight:700;color:var(--mark-ink);background:var(--mark-soft);border-radius:4px;padding:0 5px;margin-left:4px}
+.pt-neg{display:inline-block;font-size:11.5px;font-weight:700;color:var(--ok);background:var(--ok-soft);border-radius:4px;padding:0 5px;margin-left:4px}
+.live-subnote{font-size:13.5px;padding:8px 12px;border-radius:var(--r-sm);margin-top:10px}
+.live-subnote.warn{background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger-line)}
+.live-sender{margin-top:12px;padding:10px 12px;border-radius:var(--r-sm);font-size:13.5px;line-height:1.65;border:1px solid var(--line);background:var(--soft)}
+.live-sender-blocked{background:var(--danger-soft);border-color:var(--danger-line);color:var(--danger)}
+.live-sender-shared{background:var(--warm);border-color:var(--warm-line);color:var(--mark-ink)}
+.live-sender-company{background:var(--ok-soft);border-color:var(--ok-line);color:var(--ok)}
+.live-empty{background:#fff;border:1px dashed var(--line-2);border-radius:var(--r-lg);padding:28px;color:var(--sub);font-size:15px;text-align:center}
+
+/* ---------- 3-year cost chart & calculator ---------- */
+.cost-box{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;margin:0 0 28px;box-shadow:var(--sh-1)}
+@media(max-width:600px){.cost-box{padding:18px}}
+.cost-box h3{margin-bottom:6px}
+.cost-chart{margin:16px 0 22px}
+.cost-chart svg{width:100%;height:auto;display:block}
+.calc-controls{display:grid;grid-template-columns:1fr;gap:16px;padding:18px;background:var(--soft);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:16px}
+@media(min-width:680px){.calc-controls{grid-template-columns:1fr 1fr}}
+.calc-ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;font-weight:700;margin-bottom:8px}
+.calc-ctrl label span{color:var(--accent);font-size:17px}
+.calc-ctrl input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.calc-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
+@media(min-width:780px){.calc-grid{grid-template-columns:repeat(3,1fr)}}
+.calc-kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px}
+.calc-k{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.calc-kpi b{display:block;font-size:19px;line-height:1.4;color:var(--ink);margin-bottom:4px}
+.calc-kpi b.calc-accent{color:var(--mark-ink)}
+.calc-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 </style>
 <!-- structured-data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tystudio-jp.github.io/#org","name":"TYStudio","url":"https://tystudio-jp.github.io/","logo":"https://tystudio-jp.github.io/img/tystudio-mark.png","description":"日本のお店や会社の WordPress サイト向けのプラグインと、Windows アプリを作っています。","sameAs":["https://profiles.wordpress.org/tystudiojp/","https://github.com/TYStudio-JP","https://x.com/TYStudioJP"]},{"@type":"SoftwareApplication","@id":"https://tystudio-jp.github.io/eigyo-guard/#software","name":"営業メールガード","description":"Contact Form 7 のお問い合わせフォームに届く営業メールを見分けて、件名に印を付けて届ける WordPress プラグイン。判定はサイトの中だけで行い、文面を外部に送りません。","url":"https://tystudio-jp.github.io/eigyo-guard/","image":"https://tystudio-jp.github.io/img/guard-mail.webp","applicationCategory":"BusinessApplication","publisher":{"@id":"https://tystudio-jp.github.io/#org"},"alternateName":"TYStudio Eigyo Guard","applicationSubCategory":"WordPress plugin","operatingSystem":"WordPress","offers":[{"@type":"Offer","name":"無料版","price":"0","priceCurrency":"USD","url":"https://ja.wordpress.org/plugins/tystudio-eigyo-guard/"},{"@type":"AggregateOffer","name":"Pro（年額）","lowPrice":"19","highPrice":"79","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-guard/"},{"@type":"AggregateOffer","name":"Pro（買い切り）","lowPrice":"39","highPrice":"159","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-guard/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TYStudio","item":"https://tystudio-jp.github.io/"},{"@type":"ListItem","position":2,"name":"営業メールガード","item":"https://tystudio-jp.github.io/eigyo-guard/"}]},{"@type":"FAQPage","@id":"https://tystudio-jp.github.io/eigyo-guard/#faq","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"インストールする前に、管理画面や動きを試せますか？","acceptedAnswer":{"@type":"Answer","text":"はい。WordPress 公式ディレクトリのライブプレビューを開くと、ご自身のサイトへインストールせずに、ブラウザ上だけで日本語の管理画面と実際のフォーム判定を体験できます（架空の店舗と架空の見本データで動き、メールは送信されません）。"}},{"@type":"Question","name":"どのフォームに対応していますか？","acceptedAnswer":{"@type":"Answer","text":"Contact Form 7 のフォームだけです。ほかのフォームプラグインや、外部のフォームサービスには、いまは対応していません。Contact Form 7 のフォームなら、いくつあっても判定します。 営業メールガードは Contact Form 7 と組み合わせて使う、TYStudio が作った独立したプラグインです。Contact Form 7 の開発チームが作ったものではありません。"}},{"@type":"Question","name":"本物のお問い合わせが、営業と判定されたらどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"無料版では、件名に印が付くだけで、メールはいつもどおり届きます。メール末尾の「営業ではなかった場合 → 今後 … を判定しない」か、「状況」の一覧の「営業ではない」を押してください。その送信元には今後印を付けません。何度も起きるときは、厳しさを「ゆるめ」にしてください。 Pro で保留箱を使っている場合は、保留箱に預かり、まとめメールにも載ります。「届け直す」を押すと、印を外したふつうのお問い合わせとして届きます。取引先やお得意様なら「届け直して、今後 … を営業と判定しない」を選ぶと、次からは預かりません。"}},{"@type":"Question","name":"送信元リストで、うっかり別のお客様まで巻き込んでしまうことはありませんか？","acceptedAnswer":{"@type":"Answer","text":"防ぐ仕組みを入れています。co.jp や ne.jp などの公共ドメイン末尾や、フリーメール・地方プロバイダーの共有ドメインは登録を拒否します。また、通常のドメイン登録はそのドメインのみ完全一致し、サブドメイン全体を含めたい場合だけ *.example.co.jp のように明示して指定する設計です。"}},{"@type":"Question","name":"メールが消えてしまうことはありますか？","acceptedAnswer":{"@type":"Answer","text":"無料版は何も削除しません。営業と判定したメールも、印を付けて届けます。 Pro の保留箱で預かったメールは、決めた日数（初期設定は30日）がたつと自動で削除します。それまではいつでも届け直せます。まとめメールには、3日以内に自動で削除されるものの数も書いています。"}},{"@type":"Question","name":"文面が外部に送られることはありますか？","acceptedAnswer":{"@type":"Answer","text":"ありません。判定はすべてご自身のサイトの中で行い、無料版のプラグインが外部に通信することはありません。Pro が外部と通信するのは、ライセンスの確認と更新のために Freemius とやりとりするときだけです。預かったメールを外部に送ることはありません。"}},{"@type":"Question","name":"何を保存しますか？","acceptedAnswer":{"@type":"Answer","text":"無料版が保存するのは次のものだけです。 設定（作成した送信元の一覧を含む） 月ごとの数（数だけ） 直近の判定の一覧（オンにしている場合）：日時・フォーム・判定・理由の種類・送信元のメールアドレスの @ より後ろ。最大50件・30日まで。本文・件名・お名前・メールアドレス全体・IP アドレスは残しません 連続送信を数えるための、IP アドレスを元に戻せない形に変換した値（10分間だけ） Pro の保留箱は、預かったメールの日時・フォーム・入力されたお名前とメールアドレス・件名と本文・届くはずだったメールの内容・営業と判定した理由を、サイトのデータベースに保存します。削除したあとは、月ごとの件数（預かった数と届け直した数）だけが残ります。 無料版を削除すると、無料版が保存したものはすべて削除されます。どちらのプラグインも、プライバシーポリシーの文例を「設定 → プライバシー」に追加します。"}},{"@type":"Question","name":"フォームの自動返信はどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"ふつうのお客様には、いつもどおり自動返信が届きます。自動返信（メール (2)）を送らないのは、営業と判定した送信、お名前か件名にリンクがある送信、日本語がまったく含まれていない送信、同じ送信元から短時間に何度も送信があったときです。お店あてのメールは届きます。「判定しない」にしたフォームでも、この保護は働きます。"}},{"@type":"Question","name":"Pro をやめたら、預かったメールはどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"ライセンスが有効でなくなっても（止めた場合や、サイトを移した場合も）、預かったメールは保留箱に残り、読む・届け直す・削除することができます（「設定 → 預かり中の営業メール」）。その間は自動で削除されません。新しい営業メールは、無料版と同じように印を付けて届きます。 年額を更新しなかったときは、Pro の機能はそのまま使えます。止まるのは新しい版の受け取りとサポートです。 ただし、Pro を「プラグイン → 削除」で削除すると、保留箱のメールも消えます。残したいメールは先に届け直してください。停止するだけなら、何も消えません。"}},{"@type":"Question","name":"お試しが終わったらどうなりますか？解約は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"14日が過ぎても料金はかかりません。カードを登録していないので、解約の手続きも要りません。 お試しが終わると、新しい営業メールは預からず、無料版と同じように印を付けてメールで届けます。すでに預かっているメールは「設定 → 預かり中の営業メール」に残り、読む・届け直す・削除することができます。自動で削除されることはありません。購入して届いたライセンスキーを「ライセンスを有効化」で入れれば、また預かり始めます。"}},{"@type":"Question","name":"返金はできますか？","acceptedAnswer":{"@type":"Answer","text":"購入から14日以内なら、理由を問わず全額返金します。お支払いはドル建てのため、円で戻る額は、為替によって請求のときと変わることがあります。"}},{"@type":"Question","name":"複数のサイトで使えますか？","acceptedAnswer":{"@type":"Answer","text":"無料版は、何サイトでも無料で使えます。Pro は、1サイト・5サイト・サイト数無制限のライセンスから選べます。Pro の「設定を別のサイトに写す」で、追加した言葉や送信元の一覧を含む設定を、ほかのサイトにそのまま取り込めます。"}},{"@type":"Question","name":"管理画面は日本語ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。無料版も Pro も日本語訳を同梱していて、WordPress の言語が日本語なら最初から日本語で表示されます。件名の印とお断り文も、最初から日本語です。"}},{"@type":"Question","name":"問い合わせはどこからできますか？","acceptedAnswer":{"@type":"Answer","text":"無料版のご質問も、購入前のご質問も、お問い合わせフォームからどうぞ。日本語で、通常3営業日以内にメールで返信します。プラグインの「困ったとき」に、答えやすくなる情報（バージョンと設定。文面やメールアドレスは含みません）をコピーするボタンがあります。英語でよければ、WordPress.org のサポートフォーラムにも書き込めます。 Pro（お試しを含む）をお使いの方は、「設定 → 営業メールガード」の Pro の欄のいちばん下にある「お問い合わせ」からどうぞ。フォームは英語表示ですが、日本語で書いてかまいません（件名と、50文字以上の本文が必要です）。返信はメールで届きます。"}}]}]}</script>
@@ -370,6 +433,7 @@ footer.bottom p{margin-bottom:10px}
 		<nav class="top-nav" aria-label="ページ内メニュー">
 			<ul>
 				<li><a href="#experience">届き方</a></li>
+				<li><a href="#try-live">今すぐ判定</a></li>
 				<li><a href="#how">しくみ</a></li>
 				<li><a href="#accuracy">精度</a></li>
 				<li><a href="#free">無料版</a></li>
@@ -411,11 +475,11 @@ footer.bottom p{margin-bottom:10px}
 		<div class="hero-stage">
 			<figure class="frame hero-main-shot">
 				<div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>設定 → 営業メールガード <span>／ 状況タブ（見本サイト）</span></div>
-				<div class="frame-body"><img width="1280" height="1740" src="img/free-status.webp" alt="営業メールガードの「状況」画面。「動いています」の表示、今月の実績（確認した送信・営業と判定・止めた自動返信）、営業メールの内訳、理由つきの直近の判定の一覧"></div>
+				<div class="frame-body"><a class="zoom-link" href="img/free-status.webp" target="_blank" rel="noopener" aria-label="無料版の「状況」画面を原寸で開く"><picture><source media="(max-width:640px)" srcset="img/free-status-m.webp" width="740" height="570"><img width="1280" height="1740" src="img/free-status.webp" alt="営業メールガードの「状況」画面。「動いています」の表示、今月の実績（確認した送信・営業と判定・止めた自動返信）、営業メールの内訳、理由つきの直近の判定の一覧"></picture><span class="zoom-hint" aria-hidden="true">原寸で見る</span></a></div>
 			</figure>
 			<figure class="frame hero-float">
 				<div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>受信メールの見本 <span>／ 件名の印・理由・学習リンク</span></div>
-				<div class="frame-body"><img width="1200" height="983" src="img/mail-marked.webp" alt="件名に【営業の可能性】が付いて届いたメール。末尾に判定の理由と、送信元を覚えさせる2つのリンク"></div>
+				<div class="frame-body"><a class="zoom-link" href="img/mail-marked.webp" target="_blank" rel="noopener" aria-label="印が付いて届いたメールの見本を原寸で開く"><picture><source media="(max-width:640px)" srcset="img/mail-marked-m.webp" width="740" height="518"><img width="1200" height="983" src="img/mail-marked.webp" alt="件名に【営業の可能性】が付いて届いたメール。末尾に判定の理由と、送信元を覚えさせる2つのリンク"></picture><span class="zoom-hint" aria-hidden="true">原寸で見る</span></a></div>
 			</figure>
 			<p class="cap">無料版の「状況」画面と、印が付いて届いたメールの見本（架空のサイト・架空の送信元です）</p>
 		</div>
@@ -503,6 +567,51 @@ footer.bottom p{margin-bottom:10px}
 					</div>
 				</div>
 				<div class="sim-summary ok"><strong>Pro（保留箱）：</strong>営業メールは受信箱に入れずサイト内の保留箱で預かり、翌朝に1通のまとめメールでお知らせします。必要なものだけ1クリックで通常の問い合わせとして届け直せます。</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="try-live" style="background:linear-gradient(180deg,#ffffff 0%,#f6f9fd 100%)">
+	<div class="wrap">
+		<span class="eyebrow amber">インストール不要・リアルタイム体験</span>
+		<h2>いま届いている営業メールを、この場で試せます</h2>
+		<p class="sec-lead">WordPress プラグイン 1.0.0 と同じ判定エンジン（同梱の統計モデル＋言い回し辞書＋不可視文字の正規化）を、そのままこのページの中で動かしています。見本を押すか、実際に届いた営業メールの文面を貼ってお試しください。</p>
+		<div class="live-wrap">
+			<form class="live-form" id="eg-live-form" onsubmit="return false">
+				<div class="sample-bar" aria-label="見本メールを読み込む">
+					<button type="button" class="sample-btn" data-sample="seo">見本：SEO 営業</button>
+					<button type="button" class="sample-btn" data-sample="stealth">見本：ゼロ幅文字細工＋co.jp</button>
+					<button type="button" class="sample-btn" data-sample="legit">見本：法人の本物の見積依頼</button>
+					<button type="button" class="sample-btn" data-sample="links">見本：相互リンク勧誘</button>
+					<button type="button" class="sample-btn ghost" id="eg-sim-clear">クリア</button>
+				</div>
+				<div class="field-grid">
+					<div class="f-row">
+						<label for="eg-sim-subject">件名（任意）</label>
+						<input id="eg-sim-subject" type="text" placeholder="例：SEO対策のご提案">
+					</div>
+					<div class="f-row">
+						<label for="eg-sim-email">送信元メールアドレス（任意）</label>
+						<input id="eg-sim-email" type="text" placeholder="例：yamada@sample-marketing.example">
+					</div>
+				</div>
+				<div class="f-row">
+					<label for="eg-sim-level">判定の厳しさ</label>
+					<select id="eg-sim-level">
+						<option value="loose">ゆるめ（基準 10 点・誤判定をとくに避けたいとき）</option>
+						<option value="standard" selected>標準（基準 7 点・おすすめ）</option>
+						<option value="strict">きびしめ（基準 5 点・取りこぼしを減らしたいとき）</option>
+					</select>
+				</div>
+				<div class="f-row">
+					<label for="eg-sim-message">お問い合わせ本文</label>
+					<textarea id="eg-sim-message" placeholder="届いた営業メールや本物のお問い合わせ文面をここに貼り付けてください。"></textarea>
+				</div>
+				<div class="live-privacy">このブラウザの中だけで判定します。入力した文面やメールアドレスは外部へ一切送信されません（オフラインでも動作）。</div>
+			</form>
+			<div id="eg-sim-result" aria-live="polite">
+				<noscript><div class="live-empty">JavaScript がオフの場合は、すぐ下の「判定の具体例（4事例）」で動作をご覧いただけます。</div></noscript>
 			</div>
 		</div>
 	</div>
@@ -647,7 +756,7 @@ footer.bottom p{margin-bottom:10px}
 					<p>質問を飛ばしても、標準の設定でそのまま動きます。印が付いたメールの見本を、自分あてに送って確かめることもできます。</p>
 				</div>
 				<figure>
-					<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>初回の3つの質問</div><div class="frame-body"><img width="1280" height="740" src="img/free-setup.webp" alt="最初の3つの質問。「営業メールはどこに届けますか？」「フォームの上にお断り文を出しますか？」「直近の判定の一覧を、この画面に残しますか？」と、「保存して始める」ボタン" loading="lazy"></div></div>
+					<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>初回の3つの質問</div><div class="frame-body"><a class="zoom-link" href="img/free-setup.webp" target="_blank" rel="noopener" aria-label="最初の3つの質問の画面を原寸で開く"><picture><source media="(max-width:640px)" srcset="img/free-setup-m.webp" width="740" height="536"><img width="1280" height="740" src="img/free-setup.webp" alt="最初の3つの質問。「営業メールはどこに届けますか？」「フォームの上にお断り文を出しますか？」「直近の判定の一覧を、この画面に残しますか？」と、「保存して始める」ボタン" loading="lazy"></picture><span class="zoom-hint" aria-hidden="true">原寸で見る</span></a></div></div>
 					<figcaption class="cap">最初の3つの質問</figcaption>
 				</figure>
 			</li>
@@ -658,7 +767,7 @@ footer.bottom p{margin-bottom:10px}
 					<p>メールソフトで件名の印を条件にすれば、専用のフォルダーに自動で分けられます。Gmail と Outlook での手順は、プラグインの「困ったとき」に載せています。営業メールだけを別のアドレスに届けることもできます。</p>
 				</div>
 				<figure>
-					<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>印が付いて届いたメール</div><div class="frame-body"><img width="1200" height="983" src="img/mail-marked.webp" alt="件名に【営業の可能性】が付いて届いたメール。末尾に「【営業メールガード】営業メールの可能性があります」という理由と、送信元を覚えさせる2つのリンク" loading="lazy"></div></div>
+					<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>印が付いて届いたメール</div><div class="frame-body"><a class="zoom-link" href="img/mail-marked.webp" target="_blank" rel="noopener" aria-label="印が付いて届いたメールを原寸で開く"><picture><source media="(max-width:640px)" srcset="img/mail-marked-m.webp" width="740" height="518"><img width="1200" height="983" src="img/mail-marked.webp" alt="件名に【営業の可能性】が付いて届いたメール。末尾に「【営業メールガード】営業メールの可能性があります」という理由と、送信元を覚えさせる2つのリンク" loading="lazy"></picture><span class="zoom-hint" aria-hidden="true">原寸で見る</span></a></div></div>
 					<figcaption class="cap">印が付いて届いたメール（見本・架空の送信元です）</figcaption>
 				</figure>
 			</li>
@@ -670,7 +779,7 @@ footer.bottom p{margin-bottom:10px}
 					<p class="note">一覧から覚えさせられるのは、送信元のメールアドレスの @ より後ろ（会社のドメインなど）です。フリーメールやプロバイダーの共有ドメインは誤登録を防ぎ、個別のメールアドレス単位で覚えさせます。</p>
 				</div>
 				<figure>
-					<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>直近の判定の一覧</div><div class="frame-body"><img width="1000" height="1070" src="img/free-log.webp" alt="直近の判定の一覧。日時・フォーム・判定と理由・送信元のドメインが並び、行ごとに「営業ではない」「営業だった」のボタン" loading="lazy"></div></div>
+					<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>直近の判定の一覧</div><div class="frame-body"><a class="zoom-link" href="img/free-log.webp" target="_blank" rel="noopener" aria-label="直近の判定の一覧を原寸で開く"><picture><source media="(max-width:640px)" srcset="img/free-log-m.webp" width="740" height="459"><img width="1000" height="1070" src="img/free-log.webp" alt="直近の判定の一覧。日時・フォーム・判定と理由・送信元のドメインが並び、行ごとに「営業ではない」「営業だった」のボタン" loading="lazy"></picture><span class="zoom-hint" aria-hidden="true">原寸で見る</span></a></div></div>
 					<figcaption class="cap">「状況」の直近の判定の一覧</figcaption>
 				</figure>
 			</li>
@@ -784,7 +893,7 @@ footer.bottom p{margin-bottom:10px}
 				<p>ダッシュボードにも、今月の数と直近3件の判定を出す小窓が付きます。</p>
 			</div>
 			<figure class="small-shot">
-				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>ダッシュボードの小窓</div><div class="frame-body"><img width="611" height="333" src="img/free-widget.webp" alt="ダッシュボードの「営業メールガード」の小窓。今月の数と直近3件の判定" loading="lazy"></div></div>
+				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>ダッシュボードの小窓</div><div class="frame-body"><a class="zoom-link" href="img/free-widget.webp" target="_blank" rel="noopener" aria-label="ダッシュボードの小窓を原寸で開く"><img width="611" height="333" src="img/free-widget.webp" alt="ダッシュボードの「営業メールガード」の小窓。今月の数と直近3件の判定" loading="lazy"><span class="zoom-hint" aria-hidden="true">原寸で見る</span></a></div></div>
 				<figcaption class="cap">ダッシュボードの小窓</figcaption>
 			</figure>
 		</div>
@@ -796,7 +905,7 @@ footer.bottom p{margin-bottom:10px}
 				<p class="note">ここで確かめないもの：お名前の欄、「お問い合わせの種類」などの選択欄、人には見えない入力欄、判定から外したフォーム、送信回数の制限。</p>
 			</div>
 			<figure>
-				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>「文面を試す」タブ</div><div class="frame-body"><img width="1280" height="1003" src="img/free-try.webp" alt="「文面を試す」の画面。件名・送信元のメールアドレス・本文の欄と、「営業メールと判定」の結果と理由" loading="lazy"></div></div>
+				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>「文面を試す」タブ</div><div class="frame-body"><a class="zoom-link" href="img/free-try.webp" target="_blank" rel="noopener" aria-label="「文面を試す」の画面を原寸で開く"><picture><source media="(max-width:640px)" srcset="img/free-try-m.webp" width="740" height="705"><img width="1280" height="1003" src="img/free-try.webp" alt="「文面を試す」の画面。件名・送信元のメールアドレス・本文の欄と、「営業メールと判定」の結果と理由" loading="lazy"></picture><span class="zoom-hint" aria-hidden="true">原寸で見る</span></a></div></div>
 				<figcaption class="cap">「文面を試す」</figcaption>
 			</figure>
 		</div>
@@ -808,7 +917,7 @@ footer.bottom p{margin-bottom:10px}
 				<p>求人への応募や取引先の募集など、売り込みも受け付けたいフォームは「判定しない」にできます。そのフォームからの送信には印も添え書きも付けません。自動返信の保護はそのまま働きます。</p>
 			</div>
 			<figure>
-				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>「フォーム」タブ</div><div class="frame-body"><img width="1280" height="540" src="img/free-forms.webp" alt="「フォーム」の画面。フォームごとにメール欄・自動返信・「営業」の選択肢・お断り文の有無と、「判定しない」のチェック" loading="lazy"></div></div>
+				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>「フォーム」タブ</div><div class="frame-body"><a class="zoom-link" href="img/free-forms.webp" target="_blank" rel="noopener" aria-label="「フォーム」の画面を原寸で開く"><picture><source media="(max-width:640px)" srcset="img/free-forms-m.webp" width="740" height="305"><img width="1280" height="540" src="img/free-forms.webp" alt="「フォーム」の画面。フォームごとにメール欄・自動返信・「営業」の選択肢・お断り文の有無と、「判定しない」のチェック" loading="lazy"></picture><span class="zoom-hint" aria-hidden="true">原寸で見る</span></a></div></div>
 				<figcaption class="cap">「フォーム」</figcaption>
 			</figure>
 		</div>
@@ -826,7 +935,7 @@ footer.bottom p{margin-bottom:10px}
 				<p class="note">連続送信を数えるために、送信元の IP アドレスを元に戻せない形に変換した値を10分間だけ使います。IP アドレスそのものは保存せず、プラグイン削除時には一時データも消去します。</p>
 			</div>
 			<figure>
-				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>自動返信の悪用対策</div><div class="frame-body"><img width="1000" height="420" src="img/free-settings.webp" alt="「設定」の自動返信の悪用対策。自動返信を送らない条件のチェックと、同じ送信元からの送信の回数" loading="lazy"></div></div>
+				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>自動返信の悪用対策</div><div class="frame-body"><a class="zoom-link" href="img/free-settings.webp" target="_blank" rel="noopener" aria-label="自動返信の悪用対策の設定画面を原寸で開く"><picture><source media="(max-width:640px)" srcset="img/free-settings-m.webp" width="740" height="324"><img width="1000" height="420" src="img/free-settings.webp" alt="「設定」の自動返信の悪用対策。自動返信を送らない条件のチェックと、同じ送信元からの送信の回数" loading="lazy"></picture><span class="zoom-hint" aria-hidden="true">原寸で見る</span></a></div></div>
 				<figcaption class="cap">「設定」の自動返信の悪用対策</figcaption>
 			</figure>
 		</div>
@@ -915,7 +1024,7 @@ footer.bottom p{margin-bottom:10px}
 				</ul>
 			</div>
 			<figure>
-				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>保留箱・メールの詳細画面</div><div class="frame-body"><img width="1280" height="674" src="img/pro-item.webp" alt="保留箱で1通を開いたところ。受信日時・フォーム・送信元・件名・預かった理由・本文と、「営業ではない：メールで届け直す」「届け直して、今後…を営業と判定しない」「削除」などのボタン" loading="lazy"></div></div>
+				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>保留箱・メールの詳細画面</div><div class="frame-body"><a class="zoom-link" href="img/pro-item.webp" target="_blank" rel="noopener" aria-label="保留箱のメール詳細画面を原寸で開く"><picture><source media="(max-width:640px)" srcset="img/pro-item-m.webp" width="740" height="460"><img width="1280" height="674" src="img/pro-item.webp" alt="保留箱で1通を開いたところ。受信日時・フォーム・送信元・件名・預かった理由・本文と、「営業ではない：メールで届け直す」「届け直して、今後…を営業と判定しない」「削除」などのボタン" loading="lazy"></picture><span class="zoom-hint" aria-hidden="true">原寸で見る</span></a></div></div>
 				<figcaption class="cap">預かったメールを開いたところ（見本・架空の送信元です）</figcaption>
 			</figure>
 		</div>
@@ -932,7 +1041,7 @@ footer.bottom p{margin-bottom:10px}
 				<p>保留箱の上には、今月と前の2か月で預かった数と、そのうち届け直した数が出ます。届け直しが多いときは、判定の厳しさを1段ゆるめることを提案し、ボタン1つで変えられます。</p>
 			</div>
 			<figure>
-				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>営業メール保留箱の一覧</div><div class="frame-body"><img width="1280" height="890" src="img/pro-box.webp" alt="営業メール保留箱の一覧。「保留箱を使っています」の表示、預かった数と届け直した数、検索欄とフォーム・理由の絞り込み、送信元・件名・本文の書き出し・理由が並ぶ" loading="lazy"></div></div>
+				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>営業メール保留箱の一覧</div><div class="frame-body"><a class="zoom-link" href="img/pro-box.webp" target="_blank" rel="noopener" aria-label="営業メール保留箱の一覧を原寸で開く"><picture><source media="(max-width:640px)" srcset="img/pro-box-m.webp" width="740" height="526"><img width="1280" height="890" src="img/pro-box.webp" alt="営業メール保留箱の一覧。「保留箱を使っています」の表示、預かった数と届け直した数、検索欄とフォーム・理由の絞り込み、送信元・件名・本文の書き出し・理由が並ぶ" loading="lazy"></picture><span class="zoom-hint" aria-hidden="true">原寸で見る</span></a></div></div>
 				<figcaption class="cap">営業メール保留箱（見本・架空のデータです）</figcaption>
 			</figure>
 		</div>
@@ -949,7 +1058,7 @@ footer.bottom p{margin-bottom:10px}
 				</ul>
 			</div>
 			<figure>
-				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>朝のまとめメール</div><div class="frame-body"><img width="1200" height="1377" src="img/pro-digest.webp" alt="まとめメール。「[さくら工房] 営業メールを 3 通預かりました（営業メールガード）」の件名と、1通ごとの日時・送信元・件名・本文の書き出し・リンク" loading="lazy"></div></div>
+				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>朝のまとめメール</div><div class="frame-body"><a class="zoom-link" href="img/pro-digest.webp" target="_blank" rel="noopener" aria-label="朝のまとめメールの見本を原寸で開く"><picture><source media="(max-width:640px)" srcset="img/pro-digest-m.webp" width="740" height="518"><img width="1200" height="1377" src="img/pro-digest.webp" alt="まとめメール。「[さくら工房] 営業メールを 3 通預かりました（営業メールガード）」の件名と、1通ごとの日時・送信元・件名・本文の書き出し・リンク" loading="lazy"></picture><span class="zoom-hint" aria-hidden="true">原寸で見る</span></a></div></div>
 				<figcaption class="cap">まとめメール（見本・架空の送信元です）</figcaption>
 			</figure>
 		</div>
@@ -964,7 +1073,7 @@ footer.bottom p{margin-bottom:10px}
 				</ul>
 			</div>
 			<figure>
-				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>Pro の設定画面</div><div class="frame-body"><img width="1000" height="1154" src="img/pro-settings.webp" alt="「設定 → 営業メールガード」の Pro の欄。保留箱のオン・オフ、預かる日数、まとめメール、預からないフォーム、設定を別のサイトに写す" loading="lazy"></div></div>
+				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>Pro の設定画面</div><div class="frame-body"><a class="zoom-link" href="img/pro-settings.webp" target="_blank" rel="noopener" aria-label="Pro の設定画面を原寸で開く"><picture><source media="(max-width:640px)" srcset="img/pro-settings-m.webp" width="740" height="579"><img width="1000" height="1154" src="img/pro-settings.webp" alt="「設定 → 営業メールガード」の Pro の欄。保留箱のオン・オフ、預かる日数、まとめメール、預からないフォーム、設定を別のサイトに写す" loading="lazy"></picture><span class="zoom-hint" aria-hidden="true">原寸で見る</span></a></div></div>
 				<figcaption class="cap">Pro の設定（「設定 → 営業メールガード」の下のほう）</figcaption>
 			</figure>
 		</div>
@@ -1042,6 +1151,46 @@ footer.bottom p{margin-bottom:10px}
 		<!-- PRICES -->
 		<!-- 年額 $19 / $39 / $79、買い切り $39 / $79 / $159（1サイト / 5サイト / 無制限）。円は 1ドル＝150円で計算し100円単位に切り上げ（姉妹ページと同じ）。 -->
 		<p class="sec-lead">無料版はずっと無料です。Pro は「年額」と「買い切り」から選べます。円はおおよその金額（1ドル＝150円で計算した目安）で、実際の請求額はカード会社のレートで決まります。</p>
+
+		<div class="cost-box" id="cost-compare">
+			<h3>3年間つかったときの累計コスト比較（1サイト目安）</h3>
+			<p class="note">「保留箱＋朝のまとめメール」に相当する国内の代表的なクラウド型サービス（月額 5,000 円・税別目安）と、営業メールガード Pro の 3 年累計（36 か月）を比べた目安です。</p>
+			<div class="cost-chart">
+				<svg viewBox="0 0 880 226" role="img" aria-label="3年間累計コスト比較チャート：月額5,000円のクラウド型は約180,000円、営業メールガード Pro 年額は約8,700円、Pro 買い切りは約5,900円、無料版は0円">
+					<rect x="0" y="0" width="880" height="226" rx="10" fill="#f8fafc" stroke="#e2e6ec"/>
+					<!-- Cloud bar -->
+					<text x="20" y="34" font-size="14" font-weight="700" fill="#374151">クラウド AI 型（月5,000円目安）</text>
+					<rect x="304" y="16" width="430" height="26" rx="6" fill="#cbd5e1"/>
+					<text x="746" y="34" font-size="14" font-weight="700" fill="#374151">約 180,000 円</text>
+					<!-- Pro yearly -->
+					<text x="20" y="88" font-size="14" font-weight="700" fill="#1b3a5c">営業メールガード Pro 年額（$19/年）</text>
+					<rect x="304" y="70" width="26" height="26" rx="6" fill="#1b3a5c"/>
+					<text x="342" y="88" font-size="14" font-weight="700" fill="#1b3a5c">約 8,700 円（3年分）</text>
+					<!-- Pro lifetime -->
+					<text x="20" y="142" font-size="14" font-weight="700" fill="#8a4000">営業メールガード Pro 買い切り（$39）</text>
+					<rect x="304" y="124" width="18" height="26" rx="6" fill="#e67717"/>
+					<text x="334" y="142" font-size="14" font-weight="700" fill="#8a4000">約 5,900 円のみ（約 1/30・追加費用なし）</text>
+					<!-- Free -->
+					<text x="20" y="196" font-size="14" font-weight="700" fill="#166534">営業メールガード 無料版</text>
+					<rect x="304" y="178" width="6" height="26" rx="3" fill="#166534"/>
+					<text x="322" y="196" font-size="14" font-weight="700" fill="#166534">0 円（件数・期間の上限なし）</text>
+				</svg>
+			</div>
+			<div class="calc-controls">
+				<div class="calc-ctrl">
+					<label for="eg-calc-sites">管理しているサイト数 <span id="eg-calc-sites-val">1サイト</span></label>
+					<input id="eg-calc-sites" type="range" min="1" max="10" value="1">
+				</div>
+				<div class="calc-ctrl">
+					<label for="eg-calc-daily">1サイトあたりの営業メール（1日） <span id="eg-calc-daily-val">1日 5通</span></label>
+					<input id="eg-calc-daily" type="range" min="1" max="30" value="5">
+				</div>
+			</div>
+			<div id="eg-calc-out">
+				<p class="note">1サイトなら買い切り $39（約5,900円）、5サイトなら $79（約11,900円）、6サイト以上なら無制限 $159（約23,900円）がいちばんお得です。</p>
+			</div>
+		</div>
+
 		<div class="plans">
 			<div class="plan pop">
 				<span class="plan-badge">まず1サイトから（標準）</span>
@@ -1114,7 +1263,7 @@ footer.bottom p{margin-bottom:10px}
 				<p class="note" style="margin-top:14px">「Have a promotional code?」はクーポン入力欄、「Enter license key」は更新するときの入力欄です。どちらも使わなくてかまいません。</p>
 			</div>
 			<figure>
-				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>Freemius の購入画面（1サイト・買い切り）</div><div class="frame-body"><img width="1200" height="600" src="img/checkout.webp" alt="Freemius の購入画面（英語）。メールアドレス・名前・カード情報の入力欄と、Eigyo Guard Pro（Single Site・One Time payment）$39.00 の注文内容" loading="lazy"></div></div>
+				<div class="frame"><div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>Freemius の購入画面（1サイト・買い切り）</div><div class="frame-body"><a class="zoom-link" href="img/checkout.webp" target="_blank" rel="noopener" aria-label="実際の購入画面を原寸で開く"><picture><source media="(max-width:640px)" srcset="img/checkout-m.webp" width="590" height="600"><img width="1200" height="600" src="img/checkout.webp" alt="Freemius の購入画面（英語）。メールアドレス・名前・カード情報の入力欄と、Eigyo Guard Pro（Single Site・One Time payment）$39.00 の注文内容" loading="lazy"></picture><span class="zoom-hint" aria-hidden="true">原寸で見る</span></a></div></div>
 				<figcaption class="cap">実際の購入画面（1サイト・買い切りの場合）</figcaption>
 			</figure>
 		</div>
@@ -1176,5 +1325,6 @@ footer.bottom p{margin-bottom:10px}
 	</div>
 </footer>
 
+<script src="sim.js" defer></script>
 </body>
 </html>
